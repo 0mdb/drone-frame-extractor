@@ -1,0 +1,61 @@
+[project]
+name = "drone-frame-extractor"
+version = "0.1.0"
+description = "Extract sharp, GPS-tagged frames from drone video for photogrammetry"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ben Welwood", email = "benwelwood@gmail.com" }]
+keywords = [
+    "drone",
+    "photogrammetry",
+    "dji",
+    "exif",
+    "gps",
+    "ffmpeg",
+    "metashape",
+    "opendronemap",
+]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Scientific/Engineering :: GIS",
+]
+dependencies = [
+    "laspy>=2.7.0",
+    "numpy>=1.24",
+    "opencv-python>=4.8",
+    "piexif>=1.1.3",
+    "pyproj>=3.6",
+    "rasterio>=1.4.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/benwelwood/drone-frame-extractor"
+Issues = "https://github.com/benwelwood/drone-frame-extractor/issues"
+
+[project.scripts]
+parse-drone-srt = "parse_drone_srt:main"
+extract-frames = "extract_frames:main"
+run-pipeline = "run_pipeline:main"
+check-overlap = "check_overlap:main"
+reproject-crs = "reproject_crs:main"
+
+[dependency-groups]
+dev = ["pytest>=9.0.2"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+only-include = [
+    "parse_drone_srt.py",
+    "extract_frames.py",
+    "run_pipeline.py",
+    "check_overlap.py",
+    "reproject_crs.py",
+]

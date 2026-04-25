@@ -1,0 +1,43 @@
+.git
+.github
+.venv
+__pycache__
+.pytest_cache
+.mypy_cache
+*.pyc
+*.pyo
+
+# Local media — never bake into the image
+*.MP4
+*.SRT
+*.JPG
+*.LRF
+*.las
+*.laz
+*.tif
+*.tiff
+footage/
+dataset/
+
+# Test outputs
+test-output/
+
+# Metashape extras are Windows-only and not needed in the image
+metashape/
+
+# IDE / editor noise
+.vscode/
+.idea/
+*.swp
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Local docs/plans not relevant to the runtime image
+LICENSE
+DRONE_CAPTURE_GUIDE.md
+docker-compose.yml
+.dockerignore
+.gitignore

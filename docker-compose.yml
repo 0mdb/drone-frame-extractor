@@ -1,0 +1,13 @@
+services:
+  pipeline:
+    build: .
+    image: drone-frame-extractor:latest
+    volumes:
+      - ./footage:/data/footage:ro
+      - ./dataset:/data/dataset
+    command:
+      - --flyover=/data/footage
+      - --out=/data/dataset
+      - --interval-sec=0.5
+      - --min-distance-m=1.5
+      - --blur-floor=50
