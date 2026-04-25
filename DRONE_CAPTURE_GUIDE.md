@@ -113,7 +113,7 @@ Lower frame count, faster processing. Good for a quick ODM preview before commit
 ## Lessons Learned
 
 ### GPS distance filter is more reliable than histogram similarity
-The `--min-distance-m` filter (Haversine GPS distance) is the primary duplicate suppressor. Histogram similarity (`--sim-thresh`) is a secondary check. Over flat, homogeneous terrain (gravel pads, snow, grass), histograms look identical even when the camera has moved significantly. GPS distance doesn't have this problem.
+The `--min-distance-m` filter (Haversine GPS distance) is the primary duplicate suppressor. Histogram similarity (`--sim-thresh`) is a secondary check. Over flat, homogeneous terrain (gravel, snow, grass, sand), histograms look identical even when the camera has moved significantly. GPS distance doesn't have this problem.
 
 ### The blur fallback (`--blur-floor`) prevents gaps
 Without the fallback, turns, shadows, and low-light sections can produce multi-second gaps with zero accepted frames. A gap in coverage means a hole in the point cloud. The fallback accepts a softer frame (score 50–150) rather than leaving a hole. The `check_overlap.py` QA report flags these as fallback frames so you know where quality is weaker.
@@ -133,8 +133,12 @@ The SRT provides two altitudes:
 
 For example, in central Alberta the ellipsoidal-to-orthometric correction is ~+19.7 m (CGG2013 geoid). Use `reproject-crs` after Metashape/ODM to convert to your target CRS — defaults are NAD83(CSRS) + CGVD2013 (EPSG:6655); override with `--target-horiz-epsg` and `--target-compound-epsg` for other regions.
 
-### Two-site surveys should be split before photogrammetry
-If you fly two physically separated areas in one session (different pads, different sides of a lease), split the extracted images into separate photogrammetry projects. Metashape and ODM struggle to align images from disjoint areas. Check `dataset_geotags.csv` for GPS clusters — a clear gap between clusters means two projects.
+### Two-area surveys should be split before photogrammetry
+If you fly two physically separated areas in one session (e.g., different
+buildings, fields, or sides of a road), split the extracted images into
+separate photogrammetry projects. Metashape and ODM struggle to align images
+from disjoint areas. Check `dataset_geotags.csv` for GPS clusters — a clear
+gap between clusters means two projects.
 
 ### Video file naming matters
 DJI names videos sequentially (`DJI_0925.MP4`, `DJI_0926.MP4`, ...) with matching SRT files. The pipeline discovers pairs by matching `DJI_*.MP4` to `DJI_*.SRT` in the same directory. If you rename files, keep the naming consistent. The pipeline uses the numeric portion as the output prefix (e.g., `0925_f000000.jpg`).
