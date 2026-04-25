@@ -53,7 +53,7 @@ docker compose run --rm pipeline
 ### Local (uv)
 
 ```bash
-git clone https://github.com/benwelwood/drone-frame-extractor.git
+git clone https://github.com/0mdb/drone-frame-extractor.git
 cd drone-frame-extractor
 uv sync
 uv run run-pipeline --help
@@ -159,7 +159,7 @@ overlap, camera settings, and lessons learned from real flights.
 ## Contributing
 
 Issues and pull requests welcome at
-[github.com/benwelwood/drone-frame-extractor](https://github.com/benwelwood/drone-frame-extractor).
+[github.com/0mdb/drone-frame-extractor](https://github.com/0mdb/drone-frame-extractor).
 
 ## License
 

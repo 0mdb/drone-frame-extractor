@@ -34,8 +34,8 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/benwelwood/drone-frame-extractor"
-Issues = "https://github.com/benwelwood/drone-frame-extractor/issues"
+Homepage = "https://github.com/0mdb/drone-frame-extractor"
+Issues = "https://github.com/0mdb/drone-frame-extractor/issues"
 
 [project.scripts]
 parse-drone-srt = "parse_drone_srt:main"
